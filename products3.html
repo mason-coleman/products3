@@ -1,0 +1,170 @@
+<html>
+<head>
+    <title>Product Filter</title>
+    <style>
+        /*very similar styling to products2*/
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        /*style both buttons*/
+        select, button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #filteredResults {
+            margin-top: 20px;
+        }
+
+        .product-name {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px 0;
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Product Filter</h1>
+
+<!-- Drop down part -->
+<select id="categorySelect">
+    <option value="">Select Category</option>
+</select>
+
+<!-- button for filter -->
+<button id="filterBtn">Filter</button>
+
+<!-- Div to display filtered product names -->
+<div id="filteredResults"></div>
+
+<script>
+    //product data
+    let products = [
+        { 
+            "name": "Vintage T-shirt", 
+            "categories": ["clothing", "vintage"] 
+        },
+        { 
+            "name": "Wireless Headphones", 
+            "categories": ["electronics", "audio"] 
+        },
+        { 
+            "name": "Yoga Mat", 
+            "categories": ["fitness", "health"] 
+        },
+        { 
+            "name": "Coffee Maker", 
+            "categories": ["kitchen", "appliances"] 
+        },
+        { 
+            "name": "Running Shoes", 
+            "categories": ["clothing", "fitness"] 
+        },
+        { 
+            "name": "Smart Watch", 
+            "categories": ["electronics", "wearables"] 
+        },
+        { 
+            "name": "Desk Lamp", 
+            "categories": ["home", "office"] 
+        },
+        { 
+            "name": "Backpack", 
+            "categories": ["accessories", "travel"] 
+        },
+        { 
+            "name": "Cookbook", 
+            "categories": ["books", "health"] 
+        },
+        { 
+            "name": "Gaming Mouse", 
+            "categories": ["electronics", "gaming"] 
+        }
+    ];
+
+    //select element
+    let categorySelect = document.getElementById("categorySelect");
+
+    //create array for categories
+    let categoryArray = [];
+
+    //loop through products
+    products.forEach(product => {
+        //loop through its categories
+        for (let i = 0; i < product.categories.length; i++) {
+            //store category
+            let cat = product.categories[i];
+            //add if the category isn't in array
+            //it'll return -1 if not in array
+            if (categoryArray.indexOf(cat) === -1) {
+                categoryArray.push(cat);
+            }
+        }
+    });
+
+    //loop through the array to options
+    categoryArray.forEach(category => {
+        let option = document.createElement("option");
+        //set value
+        option.value = category;
+        option.textContent = category;
+        //add to slection
+        categorySelect.appendChild(option);
+    });
+
+    //get filter button
+    let filterBtn = document.getElementById("filterBtn");
+
+    //get the div
+    let filteredDiv = document.getElementById("filteredResults");
+
+    filterBtn.addEventListener("click", () => {
+        let selectedCategory = categorySelect.value;
+        filteredDiv.innerHTML = "";
+
+        if (selectedCategory === "") {
+            return;
+        }
+
+        //set variabel for checking
+        let found = false;
+
+        //loop through all the products
+        for (let i = 0; i < products.length; i++) {
+            //if the selected category is in the array
+            if (products[i].categories.indexOf(selectedCategory) !== -1) {
+                //create div
+                let p = document.createElement("div");
+                //add contents
+                p.className = "product-name";
+                p.textContent = products[i].name;
+                //add div to results
+                filteredDiv.appendChild(p);
+                //update to true since we found match
+                found = true;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
